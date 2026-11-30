@@ -310,7 +310,7 @@
             justify-content: center;
             background-color: #0B2B22; /* Solid emerald theme color for empty screen edges */
             background-image: linear-gradient(180deg, rgba(7, 31, 24, 0.75) 0%, rgba(11, 43, 34, 0.9) 100%), 
-                              url('jandm.png');
+                              url('jm6.jpg');
             background-position: center;
             background-size: contain; /* Shows the complete image without cutting anything off */
             background-repeat: no-repeat;
@@ -671,10 +671,228 @@
 
         /* -------------------------------------------------------------
            7. GALLERY SECTION (HIDDEN AS REQUESTED)
-        ------------------------------------------------------------- */
-        .gallery-section-wrapper {
+
+                 .gallery-section-wrapper {
             display: none !important;
         }
+        ------------------------------------------------------------- */
+  
+/* -------------------------------------------------------------
+   7. CENTER-FOCUS CAROUSEL (BLURRED SIDES & MIXED ORIENTATIONS)
+------------------------------------------------------------- */
+.carousel-wrapper {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.gallery-carousel {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 25px 25%;
+}
+
+.gallery-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-slide {
+    flex: 0 0 auto;
+    height: clamp(300px, 52vh, 460px);
+    scroll-snap-align: center;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(197, 160, 89, 0.25);
+    background: var(--emerald-deep);
+    cursor: pointer;
+    position: relative;
+    transform: scale(0.84);
+    filter: blur(4px) brightness(0.65);
+    opacity: 0.7;
+    transition: transform 0.45s var(--ease-out),
+                filter 0.45s var(--ease-out),
+                opacity 0.45s var(--ease-out),
+                box-shadow 0.45s var(--ease-out),
+                border-color 0.45s var(--ease-out);
+}
+
+.carousel-slide.is-center {
+    transform: scale(1);
+    filter: blur(0px) brightness(1);
+    opacity: 1;
+    z-index: 3;
+    border: 2px solid var(--gold-base);
+    box-shadow: 0 20px 45px rgba(11, 43, 34, 0.35), 0 0 20px rgba(197, 160, 89, 0.3);
+}
+
+.carousel-slide img {
+    height: 100%;
+    width: auto;
+    max-width: 82vw;
+    object-fit: cover;
+    display: block;
+}
+
+.carousel-slide,
+.carousel-slide img {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.carousel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(11, 43, 34, 0.9);
+    border: 1px solid var(--gold-base);
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.carousel-nav-btn:hover {
+    background: var(--emerald-deep);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-prev { left: 10px; }
+.carousel-next { right: 10px; }
+
+/* Full-Screen Image Lightbox */
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 31, 24, 0.92);
+    backdrop-filter: blur(10px);
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 92vw;
+    max-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 14px;
+    border: 1px solid var(--gold-base);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(11, 43, 34, 0.9);
+    border: 1px solid var(--gold-base);
+    color: var(--gold-light);
+    font-size: 1.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10002;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.lightbox-close:hover {
+    transform: scale(1.1);
+    background: var(--emerald-deep);
+}
+
+.lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(11, 43, 34, 0.88);
+    border: 1px solid var(--gold-base);
+    color: var(--gold-light);
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10002;
+    transition: transform 0.2s ease, background 0.2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lightbox-nav:hover {
+    background: var(--emerald-deep);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+
+.lightbox-counter {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 43, 34, 0.88);
+    border: 1px solid var(--gold-base);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    z-index: 10002;
+    pointer-events: none;
+}
+
+.lightbox-content img {
+    touch-action: pan-y; /* Allows smooth horizontal swipe detection */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
 
         /* -------------------------------------------------------------
            8. GUEST GUIDE & COLOR PALETTE
@@ -857,11 +1075,12 @@
         </div>
     </div>
 
-    <!-- 2. NAVIGATION BAR -->
+  <!-- 2. NAVIGATION BAR -->
     <nav class="royal-nav" id="royalNav">
         <a href="#hero" class="active">Home</a>
         <a href="#details">Event</a>
         <a href="#entourage">Entourage</a>
+        <a href="#gallery">Gallery</a>
         <a href="#guide">Guide</a>
         <a href="#rsvp">RSVP</a>
     </nav>
@@ -1077,6 +1296,59 @@
         </div>
     </section>
 
+<!-- 7. GALLERY SECTION (PHOTOS CAROUSEL) -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Captured Moments</p>
+                <h2 class="section-title">Our Gallery</h2>
+                <div class="title-divider">❖</div>
+            </div>
+
+            <div class="carousel-wrapper">
+                <button class="carousel-nav-btn carousel-prev" id="carouselPrev" aria-label="Previous photo">&#10094;</button>
+                
+                <div class="gallery-carousel" id="galleryCarousel">
+                    <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm1.jpg" alt="John Robert & Marjorie Photo 1" loading="lazy">
+                    </div>
+                    <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm2.jpg" alt="John Robert & Marjorie Photo 2" loading="lazy">
+                    </div>
+                    <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm3.jpg" alt="John Robert & Marjorie Photo 3" loading="lazy">
+                    </div>
+                    <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm4.jpg" alt="John Robert & Marjorie Photo 4" loading="lazy">
+                    </div>
+                     <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm5.jpg" alt="John Robert & Marjorie Photo 4" loading="lazy">
+                    </div>
+                     <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm6.jpg" alt="John Robert & Marjorie Photo 4" loading="lazy">
+                    </div>
+                     <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm7.jpg" alt="John Robert & Marjorie Photo 4" loading="lazy">
+                    </div>
+                     <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm8.jpg" alt="John Robert & Marjorie Photo 4" loading="lazy">
+                    </div>
+                     <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm9.jpg" alt="John Robert & Marjorie Photo 4" loading="lazy">
+                    </div>
+                     <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm10.jpg" alt="John Robert & Marjorie Photo 4" loading="lazy">
+                    </div>
+                     <div class="carousel-slide" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="jm11.jpg" alt="John Robert & Marjorie Photo 4" loading="lazy">
+                    </div>
+                </div>
+
+                <button class="carousel-nav-btn carousel-next" id="carouselNext" aria-label="Next photo">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
     <!-- 8. GUEST GUIDE SECTION -->
     <section id="guide">
         <div class="container">
@@ -1189,6 +1461,19 @@
             <button class="btn-gold" onclick="closeModal()">Close</button>
         </div>
     </div>
+
+  <!-- Photo Preview Lightbox Modal -->
+<div class="lightbox-overlay" id="imageLightbox" onclick="closeLightboxOnOutsideClick(event)">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close preview">&times;</button>
+    <button class="lightbox-nav lightbox-prev" onclick="changeLightboxSlide(-1)" aria-label="Previous photo">&#10094;</button>
+    
+    <div class="lightbox-content">
+        <img id="lightboxImg" src="" alt="Full Size Preview">
+    </div>
+
+    <button class="lightbox-nav lightbox-next" onclick="changeLightboxSlide(1)" aria-label="Next photo">&#10095;</button>
+    <div class="lightbox-counter" id="lightboxCounter">1 / 11</div>
+</div>
 
     <footer>
         <p>John Robert & Marjorie © 2026</p>
@@ -1411,6 +1696,208 @@
         console.error("Modal element not found! Please check your ID.");
     }
 }
+   let currentLightboxIndex = 0;
+
+function getGalleryImages() {
+    return Array.from(document.querySelectorAll('#galleryCarousel .carousel-slide img'))
+        .map(img => img.currentSrc || img.getAttribute('src'))
+        .filter(Boolean);
+}
+
+function updateLightboxView() {
+    const images = getGalleryImages();
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    if (!lightboxImg || images.length === 0) return;
+
+    // Loop around seamlessly at the ends
+    currentLightboxIndex = (currentLightboxIndex + images.length) % images.length;
+    lightboxImg.src = images[currentLightboxIndex];
+
+    if (lightboxCounter) {
+        lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${images.length}`;
+    }
+
+    // Keep background carousel synced with the previewed photo
+    const slides = Array.from(document.querySelectorAll('#galleryCarousel .carousel-slide'));
+    const carousel = document.getElementById('galleryCarousel');
+    const targetSlide = slides[currentLightboxIndex];
+    if (carousel && targetSlide) {
+        const scrollLeft =
+            targetSlide.offsetLeft -
+            carousel.clientWidth / 2 +
+            targetSlide.clientWidth / 2;
+        carousel.scrollTo({ left: scrollLeft, behavior: 'auto' });
+    }
+}
+
+function openLightbox(imageSrc) {
+    const lightbox = document.getElementById('imageLightbox');
+    const images = getGalleryImages();
+    if (!lightbox || images.length === 0) return;
+
+    const foundIndex = images.indexOf(imageSrc);
+    currentLightboxIndex = foundIndex !== -1 ? foundIndex : 0;
+
+    updateLightboxView();
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function changeLightboxSlide(step) {
+    currentLightboxIndex += step;
+    updateLightboxView();
+}
+
+function closeLightbox() {
+    const lightbox = document.getElementById('imageLightbox');
+    if (!lightbox) return;
+
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function closeLightboxOnOutsideClick(event) {
+    if (event.target.id === 'imageLightbox' || event.target.classList.contains('lightbox-content')) {
+        closeLightbox();
+    }
+}
+
+// Keyboard navigation (Escape, Left Arrow, Right Arrow)
+document.addEventListener('keydown', (e) => {
+    const lightbox = document.getElementById('imageLightbox');
+    if (!lightbox || !lightbox.classList.contains('active')) return;
+
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') changeLightboxSlide(-1);
+    if (e.key === 'ArrowRight') changeLightboxSlide(1);
+});
+
+// Center-Focus Carousel & Lightbox Swipe Logic
+document.addEventListener('DOMContentLoaded', () => {
+    const galleryCarousel = document.getElementById('galleryCarousel');
+    const carouselPrev = document.getElementById('carouselPrev');
+    const carouselNext = document.getElementById('carouselNext');
+    const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+
+    if (!galleryCarousel || slides.length === 0) return;
+
+    function updateCenterSlide() {
+        const carouselRect = galleryCarousel.getBoundingClientRect();
+        const carouselCenter = carouselRect.left + carouselRect.width / 2;
+
+        let closestSlide = null;
+        let closestDistance = Infinity;
+
+        slides.forEach(slide => {
+            const slideRect = slide.getBoundingClientRect();
+            const slideCenter = slideRect.left + slideRect.width / 2;
+            const distance = Math.abs(carouselCenter - slideCenter);
+
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                closestSlide = slide;
+            }
+        });
+
+        slides.forEach(slide => {
+            slide.classList.toggle('is-center', slide === closestSlide);
+        });
+    }
+
+    function scrollToSlide(index) {
+        const targetIndex = Math.max(0, Math.min(slides.length - 1, index));
+        const targetSlide = slides[targetIndex];
+        const scrollLeft =
+            targetSlide.offsetLeft -
+            galleryCarousel.clientWidth / 2 +
+            targetSlide.clientWidth / 2;
+
+        galleryCarousel.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+    }
+
+    galleryCarousel.addEventListener('scroll', () => {
+        window.requestAnimationFrame(updateCenterSlide);
+    }, { passive: true });
+
+    window.addEventListener('resize', updateCenterSlide);
+    window.addEventListener('load', updateCenterSlide);
+    updateCenterSlide();
+
+    if (carouselPrev) {
+        carouselPrev.addEventListener('click', () => {
+            const currentIndex = slides.findIndex(s => s.classList.contains('is-center'));
+            scrollToSlide(currentIndex - 1);
+        });
+    }
+
+    if (carouselNext) {
+        carouselNext.addEventListener('click', () => {
+            const currentIndex = slides.findIndex(s => s.classList.contains('is-center'));
+            scrollToSlide(currentIndex + 1);
+        });
+    }
+
+    // Tap vs. horizontal drag detection on main carousel
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let didDrag = false;
+
+    galleryCarousel.addEventListener('pointerdown', (e) => {
+        pointerStartX = e.clientX;
+        pointerStartY = e.clientY;
+        didDrag = false;
+    }, { passive: true });
+
+    galleryCarousel.addEventListener('pointermove', (e) => {
+        if (Math.abs(e.clientX - pointerStartX) > 8 || Math.abs(e.clientY - pointerStartY) > 8) {
+            didDrag = true;
+        }
+    }, { passive: true });
+
+    slides.forEach(slide => {
+        slide.removeAttribute('onclick');
+
+        slide.addEventListener('click', (e) => {
+            if (didDrag) {
+                e.preventDefault();
+                return;
+            }
+            const img = slide.querySelector('img');
+            const src = img ? (img.currentSrc || img.getAttribute('src')) : '';
+            if (src) {
+                openLightbox(src);
+            }
+        });
+    });
+
+    // Touch swipe left/right inside the full-screen Lightbox Preview
+    const lightbox = document.getElementById('imageLightbox');
+    if (lightbox) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        lightbox.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', (e) => {
+            const deltaX = e.changedTouches[0].clientX - touchStartX;
+            const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+            // Trigger slide change if horizontal swipe is dominant and > 40px
+            if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                if (deltaX < 0) {
+                    changeLightboxSlide(1);  // Swiped left -> Next photo
+                } else {
+                    changeLightboxSlide(-1); // Swiped right -> Previous photo
+                }
+            }
+        }, { passive: true });
+    }
+});
+
     </script>
 </body>
 </html>
